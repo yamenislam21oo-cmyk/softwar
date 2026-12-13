@@ -1,0 +1,1184 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>ApexCode Studio | حلول برمجية وتطوير مواقع متكاملة</title>
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263349;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --border: #334155;
+      --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #022c22;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.12), transparent 65%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    /* Trust Bar */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .trust-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: right;
+    }
+
+    .trust-card h4 {
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .trust-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Packages Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--bg-card) 100%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -14px;
+      left: 24px;
+      background: var(--accent);
+      color: #082f49;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .plan-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .plan-duration {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--warning);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .plan-price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .plan-price span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .deposit-note {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .features-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    /* Interactive Calculator */
+    .calculator-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 850px) {
+      .calculator-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .calc-group {
+      margin-bottom: 22px;
+    }
+
+    .calc-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .calc-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .addon-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .addon-item input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    .calc-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .summary-row.highlight {
+      color: var(--success);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    /* Security & Workflow Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      color: #082f49;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    /* FAQ */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      padding: 0 22px 18px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(51, 65, 85, 0.4);
+      padding-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .instapay-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .instapay-number {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin: 6px 0;
+      direction: ltr;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 28px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-support {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 1500;
+      background: var(--success);
+      color: #022c22;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-support:hover {
+      transform: scale(1.04);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--success);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: 10px;
+      z-index: 3000;
+      display: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">ApexCode Studio</a>
+      <ul class="nav-links">
+        <li><a href="#packages">الباقات</a></li>
+        <li><a href="#calculator">حاسبة التكلفة</a></li>
+        <li><a href="#security-flow">ضمان الحقوق</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:01152962223" class="btn btn-outline">اتصال: 01152962223</a>
+        <a href="https://wa.me/201152962223" target="_blank" rel="noopener noreferrer" class="btn btn-primary">واتساب مباشر</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">نظام دفع آمن: 50% مقدم (Deposit) و50% عند الاستلام</div>
+      <h1>نبني موقعك الاحترافي بأعلى <span>معايير الأمان والسرعة</span></h1>
+      <p>
+        تصميم وبرمجة مواقع الشركات، المتاجر، والمنصات المخصصة بكود نظيف محمي ضد الثغرات، مع نظام حجز آمن يضمن حقك وحقنا خطوة بخطوة.
+      </p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn btn-primary">استكشف الباقات</a>
+        <a href="#calculator" class="btn btn-outline">احسب تكلفة مشروعك</a>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h4>حماية مالية (Deposit)</h4>
+          <p>تدفع 50% فقط لبدء العمل، والباقي بعد معاينة الموقع والتأكد من مطابقته للمواصفات.</p>
+        </div>
+        <div class="trust-card">
+          <h4>كود محمي ومؤمّن</h4>
+          <p>حماية كاملة ضد ثغرات XSS وحقن البيانات، مع شهادة SSL وتشفير للبيانات.</p>
+        </div>
+        <div class="trust-card">
+          <h4>التزام دقيق بالمواعيد</h4>
+          <p>جدول زمني واضح لكل باقة وتسليم كامل للملفات ولوحة التحكم.</p>
+        </div>
+        <div class="trust-card">
+          <h4>دعم فني مباشر</h4>
+          <p>تواصل فوري عبر الهاتف أو واتساب على الرقم الموحد 01152962223.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Packages Section -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-header">
+        <h2>باقات التطوير والبرمجة</h2>
+        <p>اختر الباقة المناسبة لحجم مشروعك. جميع الباقات تعمل بنظام دفع 50% مقدم و50% عند الاستلام.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Standard Plan -->
+        <article class="price-card">
+          <div>
+            <h3 class="plan-name">باقة Standard</h3>
+            <span class="plan-duration">مدة التنفيذ: من 3 إلى 5 أيام</span>
+            <div class="plan-price">3,000 <span>ج.م</span></div>
+            <div class="deposit-note">المطلوب للبدء (Deposit 50%): 1,500 ج.م</div>
+            <ul class="features-list">
+              <li>موقع تعريفي متجاوب (حتى 4 صفحات)</li>
+              <li>تصميم عصري متوافق مع الموبايل</li>
+              <li>ربط مباشر بالواتساب ووسائل التواصل</li>
+              <li>تأمين أساسي وحماية النماذج</li>
+              <li>دعم فني مجاني لمدة 14 يوم بعد التسليم</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;" onclick="openPaymentModal('باقة Standard', 3000)">
+            احجز الباقة بدفع المقدم
+          </button>
+        </article>
+
+        <!-- Medium Plan -->
+        <article class="price-card featured">
+          <div class="popular-tag">الأكثر طلباً</div>
+          <div>
+            <h3 class="plan-name">باقة Medium</h3>
+            <span class="plan-duration">مدة التنفيذ: من 7 إلى 10 أيام</span>
+            <div class="plan-price">6,000 <span>ج.م</span></div>
+            <div class="deposit-note">المطلوب للبدء (Deposit 50%): 3,000 ج.م</div>
+            <ul class="features-list">
+              <li>موقع متكامل أو متجر (حتى 10 صفحات)</li>
+              <li>لوحة تحكم لإدارة المحتوى والمنتجات</li>
+              <li>تهيئة محركات البحث (Technical SEO)</li>
+              <li>حماية متقدمة ضد الثغرات والاختراق</li>
+              <li>ربط بوابات الدفع أو InstaPay</li>
+              <li>دعم فني مجاني لمدة شهر كامل</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="openPaymentModal('باقة Medium', 6000)">
+            احجز الباقة بدفع المقدم
+          </button>
+        </article>
+
+        <!-- VIP Plan -->
+        <article class="price-card">
+          <div>
+            <h3 class="plan-name">باقة VIP</h3>
+            <span class="plan-duration">مدة التنفيذ: وقت متفق عليه مع العميل</span>
+            <div class="plan-price">حسب المشروع <span>/ مخصص</span></div>
+            <div class="deposit-note">المطلوب للبدء: 50% من القيمة المتفق عليها</div>
+            <ul class="features-list">
+              <li>برمجة خاصة بالكامل (Custom Web App)</li>
+              <li>قواعد بيانات عالية الأداء وتشفير كامل</li>
+              <li>ربط APIs خارجية وأنظمة ERP/CRM</li>
+              <li>اختبارات أمان واختراق شاملة (Pen-Test)</li>
+              <li>أولوية قصوى في التنفيذ والدعم الفني</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;" onclick="openVipModal()">
+            تواصل لتحديد التفاصيل والسعر
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Cost & Deposit Calculator -->
+  <section id="calculator" style="background: rgba(15, 23, 42, 0.5);">
+    <div class="container">
+      <div class="section-header">
+        <h2>حاسبة التكلفة والـ Deposit</h2>
+        <p>حدد مواصفات موقعك واحسب التكلفة الإجمالية وقيمة المقدم (50%) فوراً.</p>
+      </div>
+
+      <div class="calculator-box">
+        <div>
+          <div class="calc-group">
+            <label for="projectType">نوع المشروع الأساسي:</label>
+            <select id="projectType" class="calc-select" onchange="calculateTotal()">
+              <option value="3000" data-name="موقع تعريفي (Standard)">موقع تعريفي للشركات (3,000 ج.م)</option>
+              <option value="6000" data-name="متجر أو منصة متكاملة (Medium)">متجر إلكتروني أو منصة (6,000 ج.م)</option>
+              <option value="9500" data-name="نظام مخصص متقدم">نظام برمجي مخصص متقدم (9,500 ج.م)</option>
+            </select>
+          </div>
+
+          <div class="calc-group">
+            <label>إضافات ومميزات اختيارية:</label>
+            <div class="addon-grid">
+              <label class="addon-item">
+                <input type="checkbox" value="1000" data-label="تعدد اللغات (عربي/إنجليزي)" onchange="calculateTotal()" />
+                <span>تعدد اللغات (+1,000 ج.م)</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="1200" data-label="لوحة تحكم متقدمة" onchange="calculateTotal()" />
+                <span>لوحة تحكم متقدمة (+1,200 ج.م)</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="800" data-label="تحسين سرعة وSEO شامل" onchange="calculateTotal()" />
+                <span>تهيئة SEO شاملة (+800 ج.م)</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="1500" data-label="حزمة حماية وتأمين إضافية" onchange="calculateTotal()" />
+                <span>تأمين إضافي (+1,500 ج.م)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <h3 style="margin-bottom: 14px;">ملخص التكلفة والضمان</h3>
+            <div class="summary-row">
+              <span>إجمالي تكلفة المشروع:</span>
+              <strong id="totalAmount">3,000 ج.م</strong>
+            </div>
+            <div class="summary-row highlight">
+              <span>مقدم البدء (Deposit 50%):</span>
+              <strong id="depositAmount">1,500 ج.م</strong>
+            </div>
+            <div class="summary-row">
+              <span>المتبقي عند استلام الشغل (50%):</span>
+              <strong id="remainingAmount">1,500 ج.م</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="bookCalculatedProject()">
+            احجز المشروع الآن بدفع المقدم
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow & Financial Safety -->
+  <section id="security-flow">
+    <div class="container">
+      <div class="section-header">
+        <h2>كيف نضمن أمانك وحقك المالي؟</h2>
+        <p>نظام عمل واضح يضمن للعميل استلام شغل احترافي قبل سداد كامل المبلغ.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>الاتفاق وتحديد المتطلبات</h3>
+          <p class="text-muted" style="color: var(--text-muted); margin-top: 8px;">
+            بنراجع كل تفاصيل موقعك ونحدد الباقة المناسبة ومدة التنفيذ بدقة قبل أي تحويل مالي.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>دفع 50% Deposit فقط</h3>
+          <p style="color: var(--text-muted); margin-top: 8px;">
+            بتحول 50% كمقدم جدية حجز عبر InstaPay على الرقم <strong>01152962223</strong> لبدء التنفيذ فوراً.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>المعاينة والاختبار الحي</h3>
+          <p style="color: var(--text-muted); margin-top: 8px;">
+            بنرفعلك النسخة التجريبية للموقع وتراجع كل صفحة وكل زرار بنفسك وتطلب أي تعديلات متفق عليها.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>الاستلام وسداد الباقي</h3>
+          <p style="color: var(--text-muted); margin-top: 8px;">
+            بعد رضاك التام عن الشغل، بتحول الـ 50% المتبقية وتستلم الموقع بالكامل مع الكود وبيانات الإدارة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" style="background: rgba(15, 23, 42, 0.5);">
+    <div class="container faq-container">
+      <div class="section-header">
+        <h2>الأسئلة الشائعة</h2>
+        <p>إجابات واضحة على أهم الاستفسارات حول التنفيذ، الدفع، والدعم الفني.</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>كم يستغرق تنفيذ الطلب حسب الباقة؟</summary>
+        <p>
+          باقة <strong>Standard</strong> تستغرق من 3 إلى 5 أيام، وباقة <strong>Medium</strong> تستغرق من 7 إلى 10 أيام، أما باقة <strong>VIP</strong> فيتم تحديد مدة التنفيذ بوقت متفق عليه مع العميل حسب حجم المشروع.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>كيف يتم نظام الدفع لضمان حق العميل؟</summary>
+        <p>
+          يتم دفع <strong>50% فقط كـ Deposit (مقدم جدية حجز)</strong> عند بدء المشروع عبر InstaPay على الرقم 01152962223، ولا يتم دفع الـ 50% المتبقية إلا بعد الانتهاء من الموقع ومعاينته بالكامل والتأكد من مطابقته للمواصفات.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>كيف أتواصل معكم في حال وجود مشكلة أو استفسار؟</summary>
+        <p>
+          يمكنك التواصل مباشرة عبر الاتصال الهاتفي أو واتساب على الرقم الموحد: <strong>01152962223</strong>، وهو نفس الرقم المعتمد للتحويل عبر InstaPay.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>هل الموقع محمي ضد الاختراق والثغرات البرمجية؟</summary>
+        <p>
+          نعم، يتم كتابة الكود وفق معايير الأمان الحديثة (OWASP) لمنع ثغرات XSS وحقن الأكواد، مع تأمين نماذج الإدخال وتفعيل شهادات الحماية SSL.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="brand" style="margin-bottom: 10px; display: inline-block;">ApexCode Studio</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            تطوير مواقع وتطبيقات ويب احترافية بأعلى معايير الأمان والأداء، مع ضمان كامل لحقوق العميل.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom: 12px;">روابط سريعة</h4>
+          <ul style="list-style: none; color: var(--text-muted);">
+            <li style="margin-bottom: 6px;"><a href="#packages" style="color: inherit; text-decoration: none;">الباقات والأسعار</a></li>
+            <li style="margin-bottom: 6px;"><a href="#calculator" style="color: inherit; text-decoration: none;">حاسبة التكلفة والـ Deposit</a></li>
+            <li style="margin-bottom: 6px;"><a href="#security-flow" style="color: inherit; text-decoration: none;">ضمان الحقوق</a></li>
+            <li><a href="#faq" style="color: inherit; text-decoration: none;">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom: 12px;">التواصل والدفع (InstaPay)</h4>
+          <p style="color: var(--text-muted); margin-bottom: 12px;">
+            الرقم الموحد للدعم الفني، واتساب، وتحويلات InstaPay:
+            <br />
+            <strong style="color: var(--accent); font-size: 1.15rem; direction: ltr; display: inline-block; margin-top: 4px;">01152962223</strong>
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://wa.me/201152962223" target="_blank" rel="noopener noreferrer" class="btn btn-success">واتساب الدعم</a>
+            <a href="tel:01152962223" class="btn btn-outline">اتصال مباشر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ApexCode Studio. جميع الحقوق محفوظة.</span>
+        <span>الدعم الفني وInstaPay: 01152962223</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Support Button -->
+  <a href="https://wa.me/201152962223" target="_blank" rel="noopener noreferrer" class="floating-support" aria-label="تواصل عبر واتساب">
+    <span>تواصل واتساب: 01152962223</span>
+  </a>
+
+  <!-- Payment & Deposit Modal -->
+  <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()" aria-label="إغلاق">✕</button>
+      <h3 id="modalTitle" style="margin-bottom: 8px;">تأكيد حجز المشروع (نظام Deposit)</h3>
+      <p id="modalPlanInfo" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+
+      <div class="instapay-box">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">رقم تحويل InstaPay المعتمد</div>
+        <div class="instapay-number" id="instaNumberText">01152962223</div>
+        <button type="button" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="copyInstaNumber()">
+          نسخ الرقم
+        </button>
+        <div id="modalPaymentBreakdown" style="margin-top: 12px; font-size: 0.92rem; color: #6ee7b7; font-weight: 700;"></div>
+      </div>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-field">
+          <label for="clientName">الاسم بالكامل *</label>
+          <input type="text" id="clientName" required maxlength="80" placeholder="أدخل اسمك" />
+        </div>
+        <div class="form-field">
+          <label for="clientPhone">رقم الواتساب للتواصل *</label>
+          <input type="tel" id="clientPhone" required maxlength="20" placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="form-field">
+          <label for="projectNotes">ملاحظات عن المشروع (اختياري)</label>
+          <textarea id="projectNotes" rows="3" maxlength="500" placeholder="اكتب نبذة سريعة عن فكرة موقعك..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success" style="width: 100%;">
+          إرسال بيانات الحجز عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    "use strict";
+
+    const SUPPORT_PHONE = "01152962223";
+    const WHATSAPP_NUMBER = "201152962223";
+
+    let selectedOrder = {
+      title: "باقة Standard",
+      total: 3000,
+      deposit: 1500,
+      remaining: 1500
+    };
+
+    function sanitizeText(str) {
+      return String(str).replace(/[<>]/g, "").trim();
+    }
+
+    function formatCurrency(num) {
+      return Number(num).toLocaleString("en-US") + " ج.م";
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 3000);
+    }
+
+    function calculateTotal() {
+      const selectEl = document.getElementById("projectType");
+      const basePrice = Number(selectEl.value) || 0;
+      const addonCheckboxes = document.querySelectorAll(".addon-item input[type='checkbox']:checked");
+
+      let addonsTotal = 0;
+      addonCheckboxes.forEach((cb) => {
+        addonsTotal += Number(cb.value) || 0;
+      });
+
+      const total = basePrice + addonsTotal;
+      const deposit = Math.round(total * 0.5);
+      const remaining = total - deposit;
+
+      document.getElementById("totalAmount").textContent = formatCurrency(total);
+      document.getElementById("depositAmount").textContent = formatCurrency(deposit);
+      document.getElementById("remainingAmount").textContent = formatCurrency(remaining);
+    }
+
+    function bookCalculatedProject() {
+      const selectEl = document.getElementById("projectType");
+      const selectedOption = selectEl.options[selectEl.selectedIndex];
+      const baseName = selectedOption.getAttribute("data-name") || "مشروع مخصص";
+      const basePrice = Number(selectEl.value) || 0;
+
+      const addonCheckboxes = document.querySelectorAll(".addon-item input[type='checkbox']:checked");
+      let addonsTotal = 0;
+      const addonNames = [];
+
+      addonCheckboxes.forEach((cb) => {
+        addonsTotal += Number(cb.value) || 0;
+        const label = cb.getAttribute("data-label");
+        if (label) addonNames.push(label);
+      });
+
+      const total = basePrice + addonsTotal;
+      const title = addonNames.length > 0 ? `${baseName} + (${addonNames.join("، ")})` : baseName;
+      openPaymentModal(title, total);
+    }
+
+    function openPaymentModal(title, totalAmount) {
+      const deposit = Math.round(totalAmount * 0.5);
+      const remaining = totalAmount - deposit;
+
+      selectedOrder = {
+        title: sanitizeText(title),
+        total: totalAmount,
+        deposit: deposit,
+        remaining: remaining
+      };
+
+      document.getElementById("modalTitle").textContent = "تأكيد حجز المشروع (نظام Deposit)";
+      document.getElementById("modalPlanInfo").textContent = `الاختيار: ${selectedOrder.title}`;
+      document.getElementById("modalPaymentBreakdown").textContent =
+        `الإجمالي: ${formatCurrency(totalAmount)} | المطلوب الآن (Deposit 50%): ${formatCurrency(deposit)} | المتبقي عند الاستلام: ${formatCurrency(remaining)}`;
+
+      document.getElementById("paymentModal").classList.add("active");
+    }
+
+    function openVipModal() {
+      selectedOrder = {
+        title: "باقة VIP (مخصصة)",
+        total: 0,
+        deposit: 0,
+        remaining: 0
+      };
+
+      document.getElementById("modalTitle").textContent = "طلب عرض سعر لباقة VIP";
+      document.getElementById("modalPlanInfo").textContent =
+        "يتم الاتفاق على التكلفة ومدة التنفيذ مع العميل، ويُدفع 50% مقدم (Deposit) لبدء العمل.";
+      document.getElementById("modalPaymentBreakdown").textContent =
+        "الدفع عبر InstaPay على الرقم 01152962223 بعد الاتفاق على التفاصيل";
+
+      document.getElementById("paymentModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("paymentModal").classList.remove("active");
+    }
+
+    function copyInstaNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SUPPORT_PHONE).then(() => {
+          showToast("تم نسخ رقم InstaPay: " + SUPPORT_PHONE);
+        });
+      } else {
+        showToast("الرقم: " + SUPPORT_PHONE);
+      }
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+
+      const clientName = sanitizeText(document.getElementById("clientName").value);
+      const clientPhone = sanitizeText(document.getElementById("clientPhone").value);
+      const notes = sanitizeText(document.getElementById("projectNotes").value);
+
+      if (!clientName || !clientPhone) {
+        showToast("يرجى إدخال الاسم ورقم الهاتف.");
+        return;
+      }
+
+      let messageLines = [
+        "السلام عليكم، أرغب في حجز مشروع جديد:",
+        `- الاسم: ${clientName}`,
+        `- رقم التواصل: ${clientPhone}`,
+        `- الباقة/المشروع: ${selectedOrder.title}`
+      ];
+
+      if (selectedOrder.total > 0) {
+        messageLines.push(`- الإجمالي: ${formatCurrency(selectedOrder.total)}`);
+        messageLines.push(`- المقدم المطلوب (Deposit 50%): ${formatCurrency(selectedOrder.deposit)}`);
+        messageLines.push(`- المتبقي عند الاستلام (50%): ${formatCurrency(selectedOrder.remaining)}`);
+      }
+
+      if (notes) {
+        messageLines.push(`- ملاحظات: ${notes}`);
+      }
+
+      messageLines.push(`- التحويل عبر InstaPay على: ${SUPPORT_PHONE}`);
+
+      const encodedMessage = encodeURIComponent(messageLines.join("\n"));
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      closeModal();
+    }
+
+    // Close modal on outside click or Escape key
+    document.getElementById("paymentModal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Initialize calculator values on load
+    calculateTotal();
+  </script>
+</body>
+</html>
